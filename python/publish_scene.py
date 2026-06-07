@@ -17,7 +17,7 @@ from typing import Any, Dict
 
 import requests
 
-DEFAULT_RUNTIME_URL = "https://api.vaos.online/runtime/scenes"
+DEFAULT_RUNTIME_URL = "https://example.vaos.online/runtime/scenes"  # illustrative placeholder
 
 
 def load_scene(path: Path) -> Dict[str, Any]:

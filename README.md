@@ -17,6 +17,10 @@ vaos-sdk/
 └── README.md        # You are here
 ```
 
+## SDK Philosophy
+
+The VAOS SDK is designed around the Scene Contract. Applications exchange Scene Contracts with runtimes, validators, memory systems, and other ecosystem components. The Scene Contract remains the stable interface; SDKs may evolve independently as long as they stay compatible with the published specification.
+
 ## Getting Started
 
 ### 1. Install Dependencies
@@ -40,19 +44,21 @@ python/python_validate_scene.py examples/retail-queue.json
 ```
 This checks the example scene against `schemas/scene.schema.json` hosted at `https://www.vaos.online/schemas/scene.schema.json`.
 
-### 3. Publish a Scene
+### 3. Exchange Scenes with a Runtime (Example)
 - Python example: `python/publish_scene.py`
 - JavaScript example: `javascript/publishScene.mjs`
 
-Both scripts POST the Scene Contract to a runtime endpoint (default: `https://api.vaos.online/runtime/scenes`). Override the URL via environment variables (see script headers).
+The scripts POST a Scene Contract to an example runtime endpoint (`https://example.vaos.online/runtime/scenes`). Override the URL via `VAOS_RUNTIME_URL` (Python) or `VAOS_RUNTIME_URL` (Node) to match your deployment. Treat the provided endpoint as illustrative — actual runtimes must document their ingest paths.
 
-### 4. Receive Scenes / Subscribe
-Use the Webhook/WebSocket samples to consume Scene Contracts emitted by a VAOS runtime:
+### 4. Receive Scenes / Subscribe (Example)
+Use the Webhook/WebSocket samples to consume Scene Contracts emitted by a runtime:
 - Python webhook receiver: `python/receive_scene.py`
 - Node.js WebSocket client: `javascript/receiveScene.mjs`
 
+Each sample defaults to `http://0.0.0.0:8080/scene` (webhook) or `wss://example.vaos.online/runtime/streams/scenes` (WebSocket) so you can test interoperability locally.
+
 ### 5. Runtime API Example
-`python/runtime_client.py` and `javascript/runtimeClient.mjs` demonstrate how to list cameras, fetch latest scenes, and trigger validations via the Runtime API. All requests use bearer tokens supplied via the `VAOS_API_TOKEN` environment variable.
+`python/runtime_client.py` and `javascript/runtimeClient.mjs` demonstrate list/fetch/validate flows against a placeholder API base (`https://example.vaos.online/runtime`). Configure `VAOS_API_BASE` and `VAOS_API_TOKEN` to point at a real runtime before use.
 
 ## Tutorials
 `tutorials/` hosts guided walkthroughs:

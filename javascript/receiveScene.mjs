@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import WebSocket from "ws";
 
-const streamUrl = process.env.VAOS_STREAM_URL || "wss://api.vaos.online/runtime/streams/scenes";
+const streamUrl = process.env.VAOS_STREAM_URL || "wss://example.vaos.online/runtime/streams/scenes"; // illustrative placeholder
 const token = process.env.VAOS_API_TOKEN;
 
 const headers = token ? { Authorization: `Bearer ${token}` } : undefined;

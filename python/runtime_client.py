@@ -14,7 +14,7 @@ from typing import Any
 
 import requests
 
-API_BASE = os.getenv("VAOS_API_BASE", "https://api.vaos.online/runtime")
+API_BASE = os.getenv("VAOS_API_BASE", "https://example.vaos.online/runtime")  # illustrative placeholder
 API_TOKEN = os.getenv("VAOS_API_TOKEN")
 
 

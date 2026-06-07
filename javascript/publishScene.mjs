@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 
-const runtimeUrl = process.env.VAOS_RUNTIME_URL || "https://api.vaos.online/runtime/scenes";
+const runtimeUrl = process.env.VAOS_RUNTIME_URL || "https://example.vaos.online/runtime/scenes"; // illustrative placeholder
 const token = process.env.VAOS_API_TOKEN;
 const scenePath = process.argv[2] || new URL("../examples/retail-queue.json", import.meta.url);
 

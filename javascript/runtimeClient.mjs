@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { readFile } from "node:fs/promises";
 
-const apiBase = process.env.VAOS_API_BASE || "https://api.vaos.online/runtime";
+const apiBase = process.env.VAOS_API_BASE || "https://example.vaos.online/runtime"; // illustrative placeholder
 const token = process.env.VAOS_API_TOKEN;
 
 function buildHeaders() {

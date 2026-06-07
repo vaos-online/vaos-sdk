@@ -6,8 +6,9 @@
    ```bash
    python/python_validate_scene.py examples/retail-queue.json
    ```
-3. Publish to a runtime endpoint:
+3. Publish to an example runtime endpoint (replace with your deployment):
    ```bash
+   VAOS_RUNTIME_URL=https://example.vaos.online/runtime/scenes \
    VAOS_API_TOKEN=your-token \
    python/publish_scene.py --scene examples/retail-queue.json
    ```
@@ -18,13 +19,15 @@
    ```bash
    python/receive_scene.py --port 8080
    ```
-2. Configure your runtime to POST to `http://<host>:8080/scene`.
+2. Configure your runtime (or a mock sender) to POST to `http://<host>:8080/scene`.
 3. Confirm scenes appear in your terminal, then trigger automation logic from the handler.
 
 ## 3. Runtime API Walkthrough
-1. List cameras:
+1. List cameras (example API base shown — override to match your runtime):
    ```bash
-   VAOS_API_TOKEN=your-token python/runtime_client.py list-cameras
+   VAOS_API_BASE=https://example.vaos.online/runtime \
+   VAOS_API_TOKEN=your-token \
+   python/runtime_client.py list-cameras
    ```
 2. Fetch the latest scene:
    ```bash
