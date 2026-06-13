@@ -1,9 +1,20 @@
 # VAOS SDK
 
+| | |
+|---|---|
+| **SDK Version** | 1.0 |
+| **Status** | Preview |
+| **Language Support** | Python · JavaScript/TypeScript |
+
 Developer SDKs and reference integrations for the VAOS ecosystem. The SDKs focus on one job: make it trivial to interact with the Scene Contract, publish scenes into VAOS runtimes, receive scene updates, validate payloads, and call runtime APIs.
 
-```
-Camera → Scene Contract → Runtime → Validation → Decision → Apps
+```mermaid
+flowchart TD
+    Camera --> SceneContract[Scene Contract]
+    SceneContract --> Runtime
+    Runtime --> Validation
+    Validation --> Decision
+    Decision --> Applications
 ```
 
 ## What You Get
@@ -20,6 +31,43 @@ vaos-sdk/
 ## SDK Philosophy
 
 The VAOS SDK is designed around the Scene Contract. Applications exchange Scene Contracts with runtimes, validators, memory systems, and other ecosystem components. The Scene Contract remains the stable interface; SDKs may evolve independently as long as they stay compatible with the published specification.
+
+---
+
+## 5-Minute Example
+
+The fastest way to understand the SDK is to see it in action. This example validates a scene and reacts to its risk level.
+
+**Python**
+
+```python
+from vaos import Runtime
+
+runtime = Runtime()
+
+scene = runtime.scenes.latest()
+
+if scene.risk == "high":
+    runtime.action("notify")
+```
+
+**JavaScript**
+
+```javascript
+import { Runtime } from 'vaos-sdk';
+
+const runtime = new Runtime();
+
+const scene = await runtime.scenes.latest();
+
+if (scene.risk === 'high') {
+  await runtime.action('notify');
+}
+```
+
+These APIs reflect the design direction for the VAOS SDK. See [Runtime APIs](#future-runtime-apis) below for the full planned surface.
+
+---
 
 ## Installation
 
@@ -86,7 +134,27 @@ Pass a local Scene path (mounted via `-v`) or override `VAOS_SCHEMA_URL` to poin
 1. **Publish & Validate** — craft a scene, validate it, and publish to a mock runtime.
 2. **Subscribe & React** — listen for runtime callbacks and fire automation logic.
 
+---
+
+## Future Runtime APIs
+
+The following API surface is planned for the VAOS SDK. These are design targets — not all are implemented in the current reference implementation.
+
+| Class | Purpose |
+|-------|---------|
+| `Runtime()` | Connect to a VAOS hub, manage session, configure endpoints |
+| `Scene()` | Build, validate, publish, and subscribe to Scene Contracts |
+| `Action()` | Emit validated actions back to the runtime |
+| `Validation()` | Run local schema and policy checks before publishing |
+| `Memory()` | Query temporal context, dwell aggregates, and recurrence patterns |
+| `Plugin()` | Register cognition plugins and inspect plugin execution state |
+
+These classes mirror the VAOS runtime domains defined in the [architecture docs](https://github.com/vaos-online/vaos-docs).
+
+---
+
 ## Reference Implementation Status
+
 These SDKs are reference implementations. They follow the canonical Scene Contract stored in [`vaos-scene-contract`](https://github.com/vaos-online/vaos-scene-contract). Runtimes, validations, and SDKs can evolve independently, but they must remain compatible with the published schema and versioning policy.
 
 ## Contributing
