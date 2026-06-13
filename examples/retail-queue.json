@@ -2,50 +2,75 @@
   "ts": 1778884210,
   "camera_id": "retail-aisle-01",
   "sequence": 9120,
-  "scenario": "queue_building",
   "objects": [
     {
       "id": 1,
       "label": "person",
       "conf": 0.94,
       "bbox": [0.22, 0.18, 0.34, 0.78],
-      "attrs": { "pose": "standing", "behavior": "waiting" }
+      "attrs": {
+        "pose": "standing",
+        "behavior": "waiting"
+      }
     },
     {
       "id": 2,
       "label": "person",
       "conf": 0.91,
       "bbox": [0.36, 0.20, 0.48, 0.80],
-      "attrs": { "pose": "standing", "behavior": "waiting" }
+      "attrs": {
+        "pose": "standing",
+        "behavior": "waiting"
+      }
     },
     {
       "id": 3,
       "label": "cart",
       "conf": 0.88,
       "bbox": [0.40, 0.58, 0.60, 0.92],
-      "attrs": { "loaded": true }
+      "attrs": {
+        "loaded": true
+      }
     }
   ],
-  "counts": { "person": 2, "cart": 1 },
+  "counts": {
+    "person": 2,
+    "cart": 1
+  },
   "zones": {
-    "checkout_queue": { "person": 2, "cart": 1 },
-    "promo_endcap": { "person": 0 }
+    "checkout_queue": {
+      "person": 2,
+      "cart": 1
+    },
+    "promo_endcap": {
+      "person": 0
+    }
   },
   "location": "retail_flagship",
   "zone": "checkout_queue",
   "time_of_day": "day",
-  "motion": { "level": 0.18, "zones": { "checkout_queue": 0.18 } },
+  "motion": {
+    "level": 0.18,
+    "zones": {
+      "checkout_queue": 0.18
+    }
+  },
   "events": [
     {
       "id": "evt-queue-density",
       "type": "queue_density",
       "zone": "checkout_queue",
-      "data": { "people": 2, "threshold": 4 }
+      "data": {
+        "people": 2,
+        "threshold": 4
+      }
     }
   ],
   "privacy": {
     "sent_off_device": true,
     "keyframe_available": true,
-    "blurred_regions": [[0.18, 0.05, 0.30, 0.18]]
+    "blurred_regions": [
+      [0.18, 0.05, 0.30, 0.18]
+    ]
   }
 }

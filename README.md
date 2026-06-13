@@ -21,29 +21,65 @@ vaos-sdk/
 
 The VAOS SDK is designed around the Scene Contract. Applications exchange Scene Contracts with runtimes, validators, memory systems, and other ecosystem components. The Scene Contract remains the stable interface; SDKs may evolve independently as long as they stay compatible with the published specification.
 
+## Installation
+
+```bash
+git clone git@github.com:vaos-online/vaos-sdk.git
+cd vaos-sdk
+
+# Python helpers
+git -C python status >/dev/null  # optional sanity check
+python3 -m venv python/.venv
+source python/.venv/bin/activate
+pip install -r python/requirements.txt
+
+# JavaScript helpers
+cd javascript && npm install && cd ..
+```
+
+The Python scripts assume the virtual environment is active (`source python/.venv/bin/activate`) before running.
+
 ## Quick Start
 
-1. **Install dependencies**
+1. **Validate a Scene example (Python)**
    ```bash
-   git clone git@github.com:vaos-online/vaos-sdk.git
-   cd vaos-sdk
-   cd python && pip install -r requirements.txt
-   cd ../javascript && npm install
+   source python/.venv/bin/activate
+   python python/python_validate_scene.py examples/retail-queue.json \
+     --schema http://127.0.0.1:8123/schemas/scene.schema.json
    ```
-2. **Validate a Scene example**
-   ```bash
-   cd .. # repo root
-   python/python_validate_scene.py examples/retail-queue.json
-   ```
-   This checks the payload against `https://www.vaos.online/schemas/scene.schema.json`.
-3. **Publish a Scene to a runtime** – Run `python/publish_scene.py` or `javascript/publishScene.mjs` and override `VAOS_RUNTIME_URL` to point at your endpoint.
-4. **Subscribe to runtime outputs** – Use `python/receive_scene.py` or `javascript/receiveScene.mjs` to consume webhooks/WebSocket streams (defaults are local-friendly).
-5. **Explore the Runtime API helper** – `python/runtime_client.py` and `javascript/runtimeClient.mjs` show CRUD + validation helpers; set `VAOS_API_BASE` + `VAOS_API_TOKEN` before running.
+   > Tip: if you cannot reach the public CDN, serve the schema locally from `vaos-scene-contract` via `python -m http.server 8123`.
+
+2. **Publish a Scene to a runtime** – Run `python/publish_scene.py` or `javascript/publishScene.mjs` and override `VAOS_RUNTIME_URL` to point at your endpoint.
+3. **Subscribe to runtime outputs** – Use `python/receive_scene.py` or `javascript/receiveScene.mjs` to consume webhooks/WebSocket streams (defaults bind to localhost).
+4. **Explore the Runtime API helper** – `python/runtime_client.py` and `javascript/runtimeClient.mjs` show CRUD + validation helpers; set `VAOS_API_BASE` + `VAOS_API_TOKEN` before running.
+5. **Review the [API reference](API_REFERENCE.md)** for exported helpers and environment variables.
+
+### Sample Output
+
+```
+✔ retail-queue.json validates against http://127.0.0.1:8123/schemas/scene.schema.json
+```
+
+Include this output (or the error list) in PRs when introducing new scene examples.
+
+### Docker Quick Start
+
+Use the provided Dockerfile to run the validator without touching your host Python:
+
+```bash
+docker build -t vaos-sdk .
+docker run --rm vaos-sdk \ 
+  examples/retail-queue.json \
+  --schema https://raw.githubusercontent.com/vaos-online/vaos-scene-contract/main/schemas/scene.schema.json
+```
+
+Pass a local Scene path (mounted via `-v`) or override `VAOS_SCHEMA_URL` to point at staging schemas.
 
 ### Detailed Guides
 
 - `examples/` – Copy/paste payloads.
 - `tutorials/` – Step-by-step walkthroughs such as Publish & Validate, Subscribe & React.
+- `API_REFERENCE.md` – Script/module catalog.
 
 ## Tutorials
 `tutorials/` hosts guided walkthroughs:
