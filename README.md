@@ -21,44 +21,29 @@ vaos-sdk/
 
 The VAOS SDK is designed around the Scene Contract. Applications exchange Scene Contracts with runtimes, validators, memory systems, and other ecosystem components. The Scene Contract remains the stable interface; SDKs may evolve independently as long as they stay compatible with the published specification.
 
-## Getting Started
+## Quick Start
 
-### 1. Install Dependencies
+1. **Install dependencies**
+   ```bash
+   git clone git@github.com:vaos-online/vaos-sdk.git
+   cd vaos-sdk
+   cd python && pip install -r requirements.txt
+   cd ../javascript && npm install
+   ```
+2. **Validate a Scene example**
+   ```bash
+   cd .. # repo root
+   python/python_validate_scene.py examples/retail-queue.json
+   ```
+   This checks the payload against `https://www.vaos.online/schemas/scene.schema.json`.
+3. **Publish a Scene to a runtime** – Run `python/publish_scene.py` or `javascript/publishScene.mjs` and override `VAOS_RUNTIME_URL` to point at your endpoint.
+4. **Subscribe to runtime outputs** – Use `python/receive_scene.py` or `javascript/receiveScene.mjs` to consume webhooks/WebSocket streams (defaults are local-friendly).
+5. **Explore the Runtime API helper** – `python/runtime_client.py` and `javascript/runtimeClient.mjs` show CRUD + validation helpers; set `VAOS_API_BASE` + `VAOS_API_TOKEN` before running.
 
-Python:
-```bash
-cd vaos-sdk/python
-pip install -r requirements.txt  # optional; scripts only need requests + jsonschema
-```
+### Detailed Guides
 
-JavaScript:
-```bash
-cd vaos-sdk/javascript
-npm install
-```
-
-### 2. Validate a Scene Example
-Use any Draft 2020-12 compatible validator. From the repository root:
-```bash
-python/python_validate_scene.py examples/retail-queue.json
-```
-This checks the example scene against `schemas/scene.schema.json` hosted at `https://www.vaos.online/schemas/scene.schema.json`.
-
-### 3. Exchange Scenes with a Runtime (Example)
-- Python example: `python/publish_scene.py`
-- JavaScript example: `javascript/publishScene.mjs`
-
-The scripts POST a Scene Contract to an example runtime endpoint (`https://example.vaos.online/runtime/scenes`). Override the URL via `VAOS_RUNTIME_URL` (Python) or `VAOS_RUNTIME_URL` (Node) to match your deployment. Treat the provided endpoint as illustrative — actual runtimes must document their ingest paths.
-
-### 4. Receive Scenes / Subscribe (Example)
-Use the Webhook/WebSocket samples to consume Scene Contracts emitted by a runtime:
-- Python webhook receiver: `python/receive_scene.py`
-- Node.js WebSocket client: `javascript/receiveScene.mjs`
-
-Each sample defaults to `http://0.0.0.0:8080/scene` (webhook) or `wss://example.vaos.online/runtime/streams/scenes` (WebSocket) so you can test interoperability locally.
-
-### 5. Runtime API Example
-`python/runtime_client.py` and `javascript/runtimeClient.mjs` demonstrate list/fetch/validate flows against a placeholder API base (`https://example.vaos.online/runtime`). Configure `VAOS_API_BASE` and `VAOS_API_TOKEN` to point at a real runtime before use.
+- `examples/` – Copy/paste payloads.
+- `tutorials/` – Step-by-step walkthroughs such as Publish & Validate, Subscribe & React.
 
 ## Tutorials
 `tutorials/` hosts guided walkthroughs:
