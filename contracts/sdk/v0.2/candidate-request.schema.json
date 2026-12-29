@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "records": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "image_sha256": {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "model_sha256": {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "provenance_authenticated": {
+                "const": false
+              },
+              "qualified_candidates": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "sensor_timestamp_ns": {
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "sensor_timestamp_ns",
+              "image_sha256",
+              "model_sha256",
+              "qualified_candidates",
+              "provenance_authenticated"
+            ],
+            "type": "object"
+          },
+          "scene": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "scene",
+          "evidence"
+        ],
+        "type": "object"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": [
+    "records"
+  ],
+  "title": "Draft SDK candidate batch request",
+  "type": "object"
+}

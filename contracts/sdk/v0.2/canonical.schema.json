@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eye3.ai/contracts/scene.schema.json",
+  "title": "VAOS Scene Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["camera_id", "location", "time_of_day", "objects", "event", "confidence"],
+  "properties": {
+    "camera_id": {"type": "string"},
+    "location": {"type": "string"},
+    "time_of_day": {"type": "string", "enum": ["day", "evening", "night", "unknown"]},
+    "objects": {"type": "array", "items": {"type": "string"}},
+    "person_identity": {"type": "string"},
+    "event": {"type": "string"},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "rules": {"type": "array", "items": {"type": "string"}},
+    "timestamp": {"type": "string"}
+  }
+}
