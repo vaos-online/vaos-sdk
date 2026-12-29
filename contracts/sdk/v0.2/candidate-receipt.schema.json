@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "action_authorized": {
+      "const": false
+    },
+    "customer_release_authorized": {
+      "const": false
+    },
+    "ordering_scope": {
+      "const": "runtime_process_session"
+    },
+    "ostval_temporal_validation": {
+      "const": "not_established"
+    },
+    "persistent_replay_protection": {
+      "const": false
+    },
+    "physical_qualification_granted": {
+      "const": false
+    },
+    "qualification": {
+      "const": "candidate_only"
+    },
+    "records": {
+      "items": {
+        "additionalProperties": true,
+        "properties": {
+          "action_type": {
+            "const": "hold"
+          },
+          "camera_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "candidate_fingerprint": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "candidate_status": {
+            "const": "needs_evidence"
+          },
+          "decision_intent": {
+            "const": "request_more_evidence"
+          },
+          "image_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "index": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "memory_commit_authorized": {
+            "const": false
+          },
+          "model_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "sensor_timestamp_ns": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "validated_belief": {
+            "const": false
+          }
+        },
+        "required": [
+          "action_type",
+          "camera_id",
+          "candidate_fingerprint",
+          "candidate_status",
+          "decision_intent",
+          "image_sha256",
+          "index",
+          "memory_commit_authorized",
+          "model_sha256",
+          "sensor_timestamp_ns",
+          "validated_belief"
+        ],
+        "type": "object"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "type": "array"
+    },
+    "schema": {
+      "const": "vaos-runtime-candidate-observation-v1"
+    },
+    "sequence_fingerprint": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "temporal_memory_committed": {
+      "const": false
+    },
+    "validated_belief": {
+      "const": false
+    }
+  },
+  "required": [
+    "action_authorized",
+    "customer_release_authorized",
+    "ordering_scope",
+    "ostval_temporal_validation",
+    "persistent_replay_protection",
+    "physical_qualification_granted",
+    "qualification",
+    "records",
+    "schema",
+    "sequence_fingerprint",
+    "temporal_memory_committed",
+    "validated_belief"
+  ],
+  "title": "Draft SDK candidate admission receipt gate",
+  "type": "object"
+}
