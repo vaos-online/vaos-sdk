@@ -9,9 +9,13 @@
 The Apache-2.0 preview uses an explicitly versioned portable/candidate contract bundle and synthetic loopback HTTP. It does not include the governed Runtime or provide production or operational authority.
 <!-- /vaos-sdk-alpha2 -->
 
+## Original reference SDK (legacy preview)
+
+The following original SDK reference material, including its 1.0 label and planned API examples, predates the separately versioned v0.2.0-alpha.2 governed SDK packages. It is not the alpha-2 installation or API specification. See the developer quick-start above for the qualified interface.
+
 | | |
 |---|---|
-| **SDK Version** | 1.0 |
+| **Original reference SDK label** | 1.0 (legacy preview) |
 | **Status** | Preview |
 | **Language Support** | Python · JavaScript/TypeScript |
 
@@ -43,9 +47,9 @@ The VAOS SDK is designed around the Scene Contract. Applications exchange Scene 
 
 ---
 
-## 5-Minute Example
+## Illustrative future Runtime API (not runnable with alpha 2)
 
-The fastest way to understand the SDK is to see it in action. This example validates a scene and reacts to its risk level.
+These examples describe an earlier design direction, not supported alpha-2 APIs. The imports, risk assessment and action calls below are not qualified by this release. Do not use them as a working installation example or infer permission to trigger actions.
 
 **Python**
 
