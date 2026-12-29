@@ -1,5 +1,14 @@
 # VAOS SDK
 
+
+<!-- vaos-sdk-alpha2 -->
+## VAOS SDK v0.2.0 alpha 2 — engineering preview
+
+[Download the Python and JavaScript prerelease packages](https://github.com/vaos-online/vaos-sdk/releases/tag/v0.2.0-alpha.2) · [Developer quick-start](previews/v0.2/QUICKSTART.md)
+
+The Apache-2.0 preview uses an explicitly versioned portable/candidate contract bundle and synthetic loopback HTTP. It does not include the governed Runtime or provide production or operational authority.
+<!-- /vaos-sdk-alpha2 -->
+
 | | |
 |---|---|
 | **SDK Version** | 1.0 |
